@@ -1,0 +1,74 @@
+services:
+  mysql:
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    restart: unless-stopped
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=30
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.https
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.0
+    restart: unless-stopped
+    environment:
+      MEM_MAX_RAM_PERCENTAGE: "30.0"
+      MEM_XSS: "512k"
+      JAVA_TOOL_OPTIONS: "-XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=48m"
+    networks:
+      - default
+      - proxy
+  nginx:
+    image: nginx@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    user: "101:101"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    volumes:
+      - ./infraestructura/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - proxy
+      - tunnel
+    depends_on:
+      - app
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.25
+    restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --protocol
+      - http2
+      - --url
+      - http://nginx:8081
+    networks:
+      - tunnel
+    depends_on:
+      - nginx
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+
+networks:
+  proxy:
+    internal: true
+  tunnel:
+    driver: bridge

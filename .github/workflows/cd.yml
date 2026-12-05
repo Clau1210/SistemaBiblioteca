@@ -43,3 +43,6 @@ jobs:
           name: sistema-biblioteca-docker
           path: sistema-biblioteca.tar.gz
           retention-days: 7
+
+      - name: Validar imagen HTTPS
+        run: docker build -f Dockerfile.https -t sistema-biblioteca-https:${{ github.sha }} .
