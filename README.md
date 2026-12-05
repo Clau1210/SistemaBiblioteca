@@ -121,3 +121,20 @@ Las contraseñas se almacenan con BCrypt, las sesiones expiran a los 30 minutos,
 | admin | CLAVE_ADMIN_ELEGIDA | ADMINISTRADOR |
 
 La cuenta inicial se crea automáticamente durante el primer inicio de la aplicación.
+
+
+## Entrega final
+
+### Integrantes
+
+- Mariano David Figueroa De La Cruz
+- Claudia Estrella Morales Chininin
+
+### Documentacion
+
+- [Despliegue](docs/DESPLIEGUE.md)
+- [Arquitectura del despliegue](docs/ARQUITECTURA_DESPLIEGUE.mmd)
+- [Flujo de desarrollo](docs/FLUJO_DESARROLLO.mmd)
+- [Aplicacion publica](https://tales-lynn-tracker-project.trycloudflare.com/SistemaBiblioteca/login.xhtml)
+- [Integracion y entrega continua](https://github.com/Clau1210/SistemaBiblioteca/actions)
+- [Tablero de actividades](https://github.com/users/Clau1210/projects/2)

@@ -1,0 +1,6 @@
+flowchart TD
+    A[Navegador] -->|HTTPS| B[Cloudflare Tunnel]
+    B --> C[Nginx]
+    C --> D[Payara Server]
+    D --> E[MySQL]
+    E --> F[Volumen persistente]

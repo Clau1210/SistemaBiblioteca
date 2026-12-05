@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<payara-web-app>
+    <session-config>
+        <cookie-properties>
+            <property name="cookieSecure" value="true"/>
+            <property name="cookieHttpOnly" value="true"/>
+            <property name="cookieSameSite" value="Lax"/>
+        </cookie-properties>
+    </session-config>
+</payara-web-app>
